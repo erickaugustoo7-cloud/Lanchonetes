@@ -1,0 +1,417 @@
+[
+  {
+    "id": "74944823-b075-4dd1-b0de-750ea83b9a08",
+    "codigo": "F7DE",
+    "hora": "19:57",
+    "status": "PRONTO",
+    "total": 61.8,
+    "pagamento": "Dinheiro",
+    "cliente": {
+      "nome": "Eric Augusto",
+      "telefone": "16993843338",
+      "endereco": "ARLINDO RODRIGUES DA SILVA,246"
+    },
+    "itens": [
+      {
+        "nome": "X-Burger Premium",
+        "preco": 26.9,
+        "quantidade": 1
+      },
+      {
+        "nome": "X-Bacon Duplo",
+        "preco": 34.9,
+        "quantidade": 1
+      }
+    ]
+  },
+  {
+    "id": "52940411-c472-4ab9-9485-d87de0d4f018",
+    "codigo": "B125",
+    "hora": "18:27",
+    "status": "PRONTO",
+    "total": 48.8,
+    "pagamento": "Pix",
+    "cliente": {
+      "nome": "Eric Augusto",
+      "telefone": "16993843338",
+      "endereco": "ARLINDO RODRIGUES DA SILVA,246"
+    },
+    "itens": [
+      {
+        "nome": "Bacon Extra",
+        "preco": 6,
+        "quantidade": 1
+      },
+      {
+        "nome": "Queijo Extra",
+        "preco": 4,
+        "quantidade": 1
+      },
+      {
+        "nome": "Milk-Shake Ovomaltine",
+        "preco": 19.9,
+        "quantidade": 1
+      },
+      {
+        "nome": "Brownie com Sorvete",
+        "preco": 18.9,
+        "quantidade": 1
+      }
+    ]
+  },
+  {
+    "id": "b15c7f72-ec4e-452e-a63a-c3ff02d4780c",
+    "codigo": "1EDF",
+    "hora": "18:22",
+    "status": "PRONTO",
+    "total": 111.69999999999999,
+    "pagamento": "Cartão",
+    "cliente": {
+      "nome": "Eric Augusto",
+      "telefone": "16993843338",
+      "endereco": "ARLINDO RODRIGUES DA SILVA,246"
+    },
+    "itens": [
+      {
+        "nome": "X-Frango Crispy",
+        "preco": 28.9,
+        "quantidade": 1
+      },
+      {
+        "nome": "X-Tudo Monstro",
+        "preco": 42.9,
+        "quantidade": 1
+      },
+      {
+        "nome": "X-Veggie",
+        "preco": 29.9,
+        "quantidade": 1
+      },
+      {
+        "nome": "Coca-Cola 2L",
+        "preco": 10,
+        "quantidade": 1
+      }
+    ]
+  },
+  {
+    "id": "a4106429-dd7e-484a-952f-492ff5610095",
+    "codigo": "B02F",
+    "hora": "21:09",
+    "status": "PRONTO",
+    "total": 53.8,
+    "pagamento": "Cartão",
+    "cliente": {
+      "nome": "Eric Augusto",
+      "telefone": "16993843338",
+      "endereco": "ARLINDO RODRIGUES DA SILVA,246"
+    },
+    "itens": [
+      {
+        "nome": "X-Burger Premium",
+        "preco": 26.9,
+        "quantidade": 2
+      }
+    ]
+  },
+  {
+    "id": "95c45c19-2c09-4546-981c-fe6909c9b611",
+    "codigo": "7F6B",
+    "hora": "12:54",
+    "status": "PRONTO",
+    "total": 82.8,
+    "pagamento": "Cartão",
+    "cliente": {
+      "nome": "Eric Augusto",
+      "telefone": "16993843338",
+      "endereco": "ARLINDO RODRIGUES DA SILVA,246"
+    },
+    "itens": [
+      {
+        "nome": "X-Tudo Monstro",
+        "preco": 42.9,
+        "quantidade": 1
+      },
+      {
+        "nome": "X-Veggie",
+        "preco": 29.9,
+        "quantidade": 1
+      },
+      {
+        "nome": "Coca-Cola 2L",
+        "preco": 10,
+        "quantidade": 1
+      }
+    ]
+  },
+  {
+    "id": "022dc68a-f8f1-4f1b-82d9-da7f6ee68263",
+    "codigo": "97B5",
+    "hora": "12:49",
+    "status": "PRONTO",
+    "total": 104.69999999999999,
+    "pagamento": "Dinheiro",
+    "cliente": {
+      "nome": "Eric Augusto",
+      "telefone": "16993843338",
+      "endereco": "ARLINDO RODRIGUES DA SILVA,246"
+    },
+    "itens": [
+      {
+        "nome": "X-Burger Premium",
+        "preco": 26.9,
+        "quantidade": 1
+      },
+      {
+        "nome": "X-Bacon Duplo",
+        "preco": 34.9,
+        "quantidade": 1
+      },
+      {
+        "nome": "X-Tudo Monstro",
+        "preco": 42.9,
+        "quantidade": 1
+      }
+    ]
+  },
+  {
+    "id": "773f0d41-1508-4c34-9642-59644eac8865",
+    "codigo": "6A1C",
+    "hora": "01:37",
+    "status": "PRONTO",
+    "total": 80.69999999999999,
+    "pagamento": "",
+    "cliente": {
+      "nome": "Eric Augusto",
+      "telefone": "16993843338",
+      "endereco": "ARLINDO RODRIGUES DA SILVA,246"
+    },
+    "itens": [
+      {
+        "nome": "X-Burger Premium",
+        "preco": 26.9,
+        "quantidade": 3
+      }
+    ]
+  },
+  {
+    "id": "bb17c51b-1ea5-4e19-b443-581c0249d66b",
+    "codigo": "CF80",
+    "hora": "01:36",
+    "status": "PRONTO",
+    "total": 88.69999999999999,
+    "pagamento": "Dinheiro",
+    "cliente": {
+      "nome": "Eric Augusto",
+      "telefone": "16993843338",
+      "endereco": "ARLINDO RODRIGUES DA SILVA,246"
+    },
+    "itens": [
+      {
+        "nome": "X-Burger Premium",
+        "preco": 26.9,
+        "quantidade": 2
+      },
+      {
+        "nome": "X-Bacon Duplo",
+        "preco": 34.9,
+        "quantidade": 1
+      }
+    ]
+  },
+  {
+    "id": "504da351-c600-48ea-bcdb-d062f4166773",
+    "codigo": "E772",
+    "hora": "01:16",
+    "status": "PRONTO",
+    "total": 104.69999999999999,
+    "pagamento": "Dinheiro",
+    "cliente": {
+      "nome": "Eric Augusto dos Santos",
+      "telefone": "16993843338",
+      "endereco": "ARLINDO RODRIGUES DA SILVA,246"
+    },
+    "itens": [
+      {
+        "nome": "X-Burger Premium",
+        "preco": 26.9,
+        "quantidade": 1
+      },
+      {
+        "nome": "X-Bacon Duplo",
+        "preco": 34.9,
+        "quantidade": 1
+      },
+      {
+        "nome": "X-Tudo Monstro",
+        "preco": 42.9,
+        "quantidade": 1
+      }
+    ]
+  },
+  {
+    "id": "d9c08acf-d583-4a90-aedc-09c4cc1993b6",
+    "codigo": "7BC2",
+    "hora": "01:12",
+    "status": "PRONTO",
+    "total": 80.69999999999999,
+    "pagamento": "Dinheiro",
+    "cliente": {
+      "nome": "Eric Augusto dos Santos",
+      "telefone": "16993843338",
+      "endereco": "ARLINDO RODRIGUES DA SILVA,246"
+    },
+    "itens": [
+      {
+        "nome": "X-Burger Premium",
+        "preco": 26.9,
+        "quantidade": 3
+      }
+    ]
+  },
+  {
+    "id": "efab500d-6f9d-466f-b975-7540adf64877",
+    "codigo": "C622",
+    "hora": "01:11",
+    "status": "PRONTO",
+    "total": 69.8,
+    "pagamento": "Dinheiro",
+    "cliente": {
+      "nome": "Eric Augusto",
+      "telefone": "16993843338",
+      "endereco": "ARLINDO RODRIGUES DA SILVA,246"
+    },
+    "itens": [
+      {
+        "nome": "X-Bacon Duplo",
+        "preco": 34.9,
+        "quantidade": 2
+      }
+    ]
+  },
+  {
+    "id": "4aa28661-d8d6-4b3c-a946-34ef3e988665",
+    "codigo": "2809",
+    "hora": "01:09",
+    "status": "PRONTO",
+    "total": 97.8,
+    "pagamento": "Cartão",
+    "cliente": {
+      "nome": "Eric Augusto",
+      "telefone": "16993843338",
+      "endereco": "ARLINDO RODRIGUES DA SILVA,246"
+    },
+    "itens": [
+      {
+        "nome": "X-Picanha",
+        "preco": 48.9,
+        "quantidade": 2
+      }
+    ]
+  },
+  {
+    "id": "b10dd341-f4a1-41f6-a706-98a2eca49fc5",
+    "codigo": "BB37",
+    "hora": "01:06",
+    "status": "PRONTO",
+    "total": 42.8,
+    "pagamento": "Dinheiro",
+    "cliente": {
+      "nome": "Eric Augusto",
+      "telefone": "16993843338",
+      "endereco": "ARLINDO RODRIGUES DA SILVA,246"
+    },
+    "itens": [
+      {
+        "nome": "Batata Frita Grande",
+        "preco": 22.9,
+        "quantidade": 1
+      },
+      {
+        "nome": "Anéis de Cebola",
+        "preco": 19.9,
+        "quantidade": 1
+      }
+    ]
+  },
+  {
+    "id": "3e4830a2-34b6-4de7-a630-3e4d63fb8a35",
+    "codigo": "572C",
+    "hora": "01:02",
+    "status": "PRONTO",
+    "total": 48.5,
+    "pagamento": "Dinheiro",
+    "cliente": {
+      "nome": "Eric Augusto ",
+      "telefone": "16993843338",
+      "endereco": "TESTE"
+    },
+    "itens": [
+      {
+        "nome": "Coca-Cola 2L",
+        "preco": 10,
+        "quantidade": 3
+      },
+      {
+        "nome": "Guaraná 2L",
+        "preco": 9.5,
+        "quantidade": 1
+      },
+      {
+        "nome": "Fanta Laranja 2L",
+        "preco": 9,
+        "quantidade": 1
+      }
+    ]
+  },
+  {
+    "id": "40967ee3-7bbf-45f3-86de-a12019c65e83",
+    "codigo": "EEFC",
+    "hora": "01:01",
+    "status": "PRONTO",
+    "total": 61.8,
+    "pagamento": "Dinheiro",
+    "cliente": {
+      "nome": "Eric Augusto ",
+      "telefone": "16993843338",
+      "endereco": "efev"
+    },
+    "itens": [
+      {
+        "nome": "X-Burger Premium",
+        "preco": 26.9,
+        "quantidade": 1
+      },
+      {
+        "nome": "X-Bacon Duplo",
+        "preco": 34.9,
+        "quantidade": 1
+      }
+    ]
+  },
+  {
+    "pedido_id": "fd20897e-7da4-46d4-9d1b-4b2266ff457e",
+    "pedido_id_curto": "B1DC",
+    "data_hora": "22/11 00:55",
+    "status_preparacao": "EM PREPARO",
+    "valor_total": 61.8,
+    "forma_pagamento": "Dinheiro",
+    "cliente": {
+      "nome": "Eric Augusto ",
+      "telefone": "16993843338",
+      "endereco": "ARLINDO RODRIGUES DA SILVA,246"
+    },
+    "itens": [
+      {
+        "nome": "X-Burger Premium",
+        "preco": 26.9,
+        "quantidade": 1
+      },
+      {
+        "nome": "X-Bacon Duplo",
+        "preco": 34.9,
+        "quantidade": 1
+      }
+    ]
+  }
+]

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caixa - Premium Lanches</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .metric-card {
+            transition: all 0.3s ease;
+        }
+
+        .metric-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+
+<body class="bg-gradient-to-br from-green-50 to-emerald-50 min-h-screen">
+    <header class="bg-white/90 backdrop-blur-lg shadow-xl">
+        <div class="max-w-7xl mx-auto px-8 py-6 flex justify-between items-center">
+            <h1 class="text-6xl font-bold bg-gradient-to-r from-green-500 to-emerald-500 bg-clip-text text-transparent">
+                Caixa do Dia
+            </h1>
+            <a href="/"
+                class="bg-purple-500 hover:bg-purple-600 text-white px-10 py-5 rounded-full font-bold text-2xl shadow-lg transition transform hover:scale-105">
+                <i class="fas fa-home mr-2"></i>Voltar PDV
+            </a>
+        </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto p-10">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10 mb-16">
+            <div class="bg-white rounded-3xl shadow-2xl p-12 text-center metric-card">
+                <i class="fas fa-coins text-6xl text-green-600 mb-4"></i>
+                <h2 class="text-4xl font-bold mb-4">Total Bruto</h2>
+                <p id="bruto" class="text-7xl font-black text-green-600">R$ 0,00</p>
+            </div>
+            <div class="bg-white rounded-3xl shadow-2xl p-12 text-center metric-card">
+                <i class="fas fa-check-circle text-6xl text-emerald-600 mb-4"></i>
+                <h2 class="text-4xl font-bold mb-4">Pedidos Prontos</h2>
+                <p id="qtd" class="text-7xl font-black">0</p>
+            </div>
+            <div class="bg-white rounded-3xl shadow-2xl p-12 text-center metric-card">
+                <i class="fas fa-chart-line text-6xl text-blue-600 mb-4"></i>
+                <h2 class="text-4xl font-bold mb-4">Lucro Líquido</h2>
+                <p id="lucro" class="text-7xl font-black text-green-600">R$ 0,00</p>
+            </div>
+        </div>
+
+        <!-- Tabs de Navegação -->
+        <div class="flex space-x-4 mb-8">
+            <button onclick="mudarAba('pedidos')" id="tab-pedidos"
+                class="flex-1 py-4 rounded-2xl font-bold text-xl bg-white text-green-600 shadow-lg transition transform hover:scale-[1.02]">
+                <i class="fas fa-cash-register mr-2"></i>Caixa & Pedidos
+            </button>
+            <button onclick="mudarAba('romaneios')" id="tab-romaneios"
+                class="flex-1 py-4 rounded-2xl font-bold text-xl bg-white/50 text-gray-600 hover:bg-white hover:text-purple-600 transition transform hover:scale-[1.02]">
+                <i class="fas fa-motorcycle mr-2"></i>Entregas & Romaneios
+            </button>
+        </div>
+
+        <!-- Aba Pedidos -->
+        <div id="view-pedidos" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 animate-fade-in"></div>
+
+        <!-- Aba Romaneios -->
+        <div id="view-romaneios" class="hidden animate-fade-in">
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Coluna: Pedidos Prontos para Entrega -->
+                <div class="lg:col-span-1 bg-white rounded-3xl shadow-xl p-6 h-fit">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                        <i class="fas fa-box-open mr-2 text-orange-500"></i>Prontos para Entrega
+                    </h2>
+                    <div id="lista-delivery-pronto" class="space-y-4 max-h-[600px] overflow-y-auto custom-scrollbar">
+                        <!-- Preenchido via JS -->
+                    </div>
+                </div>
+
+                <!-- Coluna: Criar Romaneio -->
+                <div class="lg:col-span-2 bg-white rounded-3xl shadow-xl p-6">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                        <i class="fas fa-clipboard-list mr-2 text-purple-500"></i>Novo Romaneio
+                    </h2>
+
+                    <div class="bg-gray-50 p-6 rounded-2xl mb-6 border border-gray-200">
+                        <label class="block text-gray-700 font-bold mb-2">Motorista Responsável</label>
+                        <select id="select-motorista"
+                            class="w-full p-4 rounded-xl border-2 border-gray-200 focus:border-purple-500 outline-none text-lg bg-white">
+                            <option value="">Selecione um motorista...</option>
+                            <option value="João Silva">João Silva</option>
+                            <option value="Maria Oliveira">Maria Oliveira</option>
+                            <option value="Carlos Santos">Carlos Santos</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-6">
+                        <h3 class="font-bold text-gray-600 mb-2">Pedidos Selecionados: <span id="count-selecionados"
+                                class="text-purple-600">0</span></h3>
+                        <div id="lista-selecionados-romaneio"
+                            class="grid grid-cols-2 gap-4 min-h-[100px] p-4 bg-gray-50 rounded-2xl border-2 border-dashed border-gray-300">
+                            <p class="col-span-full text-center text-gray-400 py-8">Arraste ou clique nos pedidos à
+                                esquerda para adicionar</p>
+                        </div>
+                    </div>
+
+                    <button onclick="criarRomaneio()"
+                        class="w-full bg-purple-600 text-white py-4 rounded-xl font-bold text-xl hover:bg-purple-700 transition shadow-lg flex items-center justify-center">
+                        <i class="fas fa-paper-plane mr-2"></i>Gerar Romaneio e Saída
+                    </button>
+
+                    <hr class="my-8 border-gray-200">
+
+                    <h2 class="text-2xl font-bold text-gray-800 mb-4">Romaneios em Aberto</h2>
+                    <div id="lista-romaneios-abertos" class="space-y-4">
+                        <!-- Lista de romaneios ativos -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Pagamento Parcial -->
+    <div id="modal-pagamento"
+        class="fixed inset-0 bg-black/50 hidden z-50 flex items-center justify-center backdrop-blur-sm">
+        <div class="bg-white rounded-2xl p-8 w-full max-w-md shadow-2xl animate-fade-in-up">
+            <h2 class="text-2xl font-bold mb-4 text-gray-800">Pagamento Parcial</h2>
+            <p class="mb-2 text-gray-600">Total da Mesa: <span id="modal-total-mesa"
+                    class="font-bold text-gray-800"></span></p>
+            <p class="mb-6 text-gray-600">Restante: <span id="modal-restante" class="font-bold text-red-500"></span></p>
+
+            <label class="block mb-2 font-bold text-gray-700">Valor a Pagar:</label>
+            <div class="relative mb-6">
+                <span class="absolute left-4 top-3.5 text-gray-500 font-bold">R$</span>
+                <input type="number" id="valor-pagamento" step="0.01"
+                    class="w-full border-2 border-gray-200 p-3 pl-12 rounded-xl text-xl focus:border-green-500 outline-none transition"
+                    placeholder="0,00">
+            </div>
+
+            <label class="block mb-2 font-bold text-gray-700">Forma de Pagamento:</label>
+            <div class="relative mb-8">
+                <select id="modal-metodo-pagamento"
+                    class="w-full p-3 rounded-xl border-2 border-gray-200 focus:border-green-500 outline-none text-lg bg-white">
+                    <option value="Dinheiro">Dinheiro</option>
+                    <option value="Cartão de Crédito">Cartão de Crédito</option>
+                    <option value="Cartão de Débito">Cartão de Débito</option>
+                    <option value="Pix">Pix</option>
+                </select>
+            </div>
+
+            <div class="flex space-x-4">
+                <button onclick="fecharModalPagamento()"
+                    class="flex-1 bg-gray-100 text-gray-600 py-3 rounded-xl font-bold hover:bg-gray-200 transition">Cancelar</button>
+                <button onclick="confirmarPagamentoParcial()"
+                    class="flex-1 bg-green-600 text-white py-3 rounded-xl font-bold hover:bg-green-700 transition shadow-lg">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="caixa.js?v=3"></script>
+</body>
+
+</html>

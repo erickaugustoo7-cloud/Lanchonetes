@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Garçom - Premium Lanches</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .mesa-btn {
+            transition: all 0.2s;
+        }
+
+        .mesa-btn.active {
+            background-color: #22c55e;
+            color: white;
+            border-color: #22c55e;
+        }
+
+        .item-card {
+            transition: all 0.2s;
+        }
+
+        .item-card:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100 min-h-screen pb-32">
+    <header class="bg-blue-600 text-white p-4 sticky top-0 z-50 shadow-md">
+        <div class="flex justify-between items-center">
+            <h1 class="text-xl font-bold">Garçom</h1>
+            <a href="/" class="text-sm bg-blue-700 px-3 py-1 rounded">Sair</a>
+        </div>
+    </header>
+
+    <main class="p-4 max-w-md mx-auto">
+        <!-- Seleção de Mesa -->
+        <div class="bg-white rounded-xl shadow-sm p-4 mb-6">
+            <h2 class="text-lg font-bold mb-3 text-gray-700">Selecione a Mesa</h2>
+            <div class="grid grid-cols-5 gap-2" id="mesas-grid">
+                <!-- Gerado via JS -->
+            </div>
+
+            <div id="mesa-info" class="mt-4 hidden border-t pt-4">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-blue-600 font-bold text-lg">Mesa <span id="num-mesa"></span></span>
+                    <button onclick="limparMesa()" class="text-red-500 text-sm">Trocar</button>
+                </div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Responsável pela Mesa</label>
+                <input type="text" id="responsavel" placeholder="Nome do Cliente"
+                    class="w-full border rounded-lg p-2 focus:ring-2 focus:ring-blue-500 outline-none mb-3">
+
+                <label class="block text-sm font-medium text-gray-700 mb-1">Forma de Pagamento (Preferencial)</label>
+                <select id="pagamento"
+                    class="w-full border rounded-lg p-2 focus:ring-2 focus:ring-blue-500 outline-none">
+                    <option value="Dinheiro">Dinheiro</option>
+                    <option value="Cartão de Crédito">Cartão de Crédito</option>
+                    <option value="Cartão de Débito">Cartão de Débito</option>
+                    <option value="Pix">Pix</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Cardápio -->
+        <div class="bg-white rounded-xl shadow-sm p-4 mb-6">
+            <h2 class="text-lg font-bold mb-3 text-gray-700">Adicionar Itens</h2>
+            <div id="cardapio-lista" class="space-y-1">
+                <!-- Gerado via JS -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Barra Inferior (Carrinho) -->
+    <div class="fixed bottom-0 left-0 right-0 bg-white border-t p-4 shadow-lg z-50">
+        <div class="max-w-md mx-auto">
+            <div class="flex justify-between items-center mb-3">
+                <p class="text-gray-500">Total do Pedido</p>
+                <p class="text-2xl font-black text-blue-600" id="total">R$ 0,00</p>
+            </div>
+            <button onclick="enviarPedido()" id="btn-enviar" disabled
+                class="w-full bg-blue-600 text-white py-3 rounded-xl font-bold text-lg disabled:opacity-50 disabled:cursor-not-allowed shadow-lg">
+                Enviar Pedido
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal Seleção de Lanche para Extra -->
+    <div id="modal-selecao-extra"
+        class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[70] hidden flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300">
+        <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl p-6 transform scale-95 transition-transform duration-300"
+            id="selecao-extra-panel">
+            <h3 class="text-xl font-bold text-gray-800 mb-4">Adicionar extra para qual item?</h3>
+            <p id="extra-nome-display" class="text-gray-500 mb-4 text-sm">Selecione o lanche para adicionar este
+                acompanhamento.</p>
+
+            <div id="lista-lanches-selecao" class="space-y-2 mb-4 max-h-60 overflow-y-auto custom-scrollbar">
+                <!-- Injetado via JS -->
+            </div>
+
+            <button onclick="fecharSelecaoExtra()"
+                class="w-full py-3 bg-gray-100 text-gray-600 rounded-xl font-bold hover:bg-gray-200 transition">
+                Cancelar
+            </button>
+        </div>
+    </div>
+
+    <script src="garcom.js"></script>
+</body>
+
+</html>

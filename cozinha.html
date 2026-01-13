@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cozinha - Premium Lanches</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .preparando {
+            border-left: 12px solid #f97316;
+            background: linear-gradient(to right, #fef3c7, white);
+        }
+
+        .pronto {
+            border-left: 12px solid #22c55e;
+            background: linear-gradient(to right, #dcfce7, white);
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+
+<body class="bg-gradient-to-br from-orange-50 to-red-50 min-h-screen">
+    <header class="bg-white/90 backdrop-blur-lg shadow-xl">
+        <div class="max-w-7xl mx-auto px-8 py-6 flex justify-between items-center">
+            <h1 class="text-6xl font-bold bg-gradient-to-r from-orange-500 to-red-500 bg-clip-text text-transparent">
+                Painel da Cozinha
+            </h1>
+            <a href="/"
+                class="bg-purple-500 hover:bg-purple-600 text-white px-10 py-5 rounded-full font-bold text-2xl shadow-lg transition transform hover:scale-105">
+                <i class="fas fa-home mr-2"></i>Voltar PDV
+            </a>
+        </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto p-10">
+        <div id="status-cozinha" class="text-center mb-4 text-xl font-bold"></div>
+        <div id="pedidos-container" class="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8"></div>
+    </div>
+
+    <script src="cozinha.js"></script>
+</body>
+
+</html>

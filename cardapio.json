@@ -1,0 +1,244 @@
+[
+  {
+    "categoria": "Lanches",
+    "subcategorias": [
+      {
+        "nome": "Hambúrgueres",
+        "itens": [
+          {
+            "id": "1",
+            "nome": "X-Burger Premium",
+            "preco": 26.90,
+            "foto": "/static/img/burger.jpg",
+            "descricao": "Pão brioche, hambúrguer artesanal 180g, queijo cheddar, alface e tomate."
+          },
+          {
+            "id": "2",
+            "nome": "X-Bacon Duplo",
+            "preco": 34.90,
+            "foto": "/static/img/burger.jpg",
+            "descricao": "Pão australiano, 2 hambúrgueres 150g, muito bacon crocante, queijo prato e maionese da casa."
+          },
+          {
+            "id": "3",
+            "nome": "X-Tudo Monstro",
+            "preco": 42.90,
+            "foto": "/static/img/burger.jpg",
+            "descricao": "Pão com gergelim, hambúrguer 200g, bacon, ovo, presunto, queijo, alface, tomate, milho e batata palha."
+          },
+          {
+            "id": "4",
+            "nome": "X-Frango Crispy",
+            "preco": 28.90,
+            "foto": "/static/img/burger.jpg",
+            "descricao": "Pão brioche, filé de frango empanado crocante, alface americana, tomate e molho especial."
+          },
+          {
+            "id": "5",
+            "nome": "X-Veggie",
+            "preco": 29.90,
+            "foto": "/static/img/burger.jpg",
+            "descricao": "Pão integral, hambúrguer de grão de bico, rúcula, tomate seco e creme de ricota."
+          },
+          {
+            "id": "6",
+            "nome": "X-Calabresa",
+            "preco": 32.90,
+            "foto": "/static/img/burger.jpg",
+            "descricao": "Pão de batata, hambúrguer 160g, calabresa fatiada, cebola caramelizada e queijo muçarela."
+          },
+          {
+            "id": "7",
+            "nome": "X-Picanha",
+            "preco": 48.90,
+            "foto": "/static/img/burger.jpg",
+            "descricao": "Pão artesanal, hambúrguer de picanha 200g, queijo coalho, vinagrete e maionese de alho."
+          },
+          {
+            "id": "8",
+            "nome": "X-Smash Burger",
+            "preco": 36.90,
+            "foto": "/static/img/burger.jpg",
+            "descricao": "Pão macio, 2 smash burgers 80g, queijo cheddar duplo e picles."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "categoria": "Bebidas",
+    "subcategorias": [
+      {
+        "nome": "Refrigerantes",
+        "itens": [
+          {
+            "id": "b1",
+            "nome": "Coca-Cola 2L",
+            "preco": 10.00,
+            "foto": "/static/img/soda.jpg",
+            "descricao": "Garrafa 2 Litros"
+          },
+          {
+            "id": "b2",
+            "nome": "Guaraná 2L",
+            "preco": 9.50,
+            "foto": "/static/img/soda.jpg",
+            "descricao": "Garrafa 2 Litros"
+          },
+          {
+            "id": "b3",
+            "nome": "Fanta Laranja 2L",
+            "preco": 9.00,
+            "foto": "/static/img/soda.jpg",
+            "descricao": "Garrafa 2 Litros"
+          },
+          {
+            "id": "b4",
+            "nome": "Sprite 2L",
+            "preco": 9.00,
+            "foto": "/static/img/soda.jpg",
+            "descricao": "Garrafa 2 Litros"
+          },
+          {
+            "id": "b5",
+            "nome": "Pepsi 2L",
+            "preco": 8.90,
+            "foto": "/static/img/soda.jpg",
+            "descricao": "Garrafa 2 Litros"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "categoria": "Porções",
+    "subcategorias": [
+      {
+        "nome": "Acompanhamentos",
+        "itens": [
+          {
+            "id": "p1",
+            "nome": "Batata Frita Grande",
+            "preco": 22.90,
+            "foto": "/static/img/fries.jpg",
+            "descricao": "Porção generosa de batatas fritas crocantes (500g)."
+          },
+          {
+            "id": "p2",
+            "nome": "Anéis de Cebola",
+            "preco": 19.90,
+            "foto": "/static/img/fries.jpg",
+            "descricao": "12 unidades de anéis de cebola empanados."
+          },
+          {
+            "id": "p3",
+            "nome": "Nuggets 10un",
+            "preco": 24.90,
+            "foto": "/static/img/fries.jpg",
+            "descricao": "10 unidades de nuggets de frango crocantes."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "categoria": "Sobremesas",
+    "subcategorias": [
+      {
+        "nome": "Doces",
+        "itens": [
+          {
+            "id": "s1",
+            "nome": "Milk-Shake Ovomaltine",
+            "preco": 19.90,
+            "foto": "/static/img/icecream.jpg",
+            "descricao": "Sorvete de baunilha batido com Ovomaltine crocante (500ml)."
+          },
+          {
+            "id": "s2",
+            "nome": "Brownie com Sorvete",
+            "preco": 18.90,
+            "foto": "/static/img/icecream.jpg",
+            "descricao": "Brownie de chocolate meio amargo servido quente com bola de sorvete de creme."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "categoria": "Combos",
+    "subcategorias": [
+      {
+        "nome": "Promoções",
+        "itens": [
+          {
+            "id": "c1",
+            "nome": "Combo Família (4 lanches + 2L)",
+            "preco": 119.90,
+            "foto": "/static/img/combo.jpg",
+            "descricao": "4 X-Burger Premium + 1 Coca-Cola 2L + 1 Porção de Batata Grande."
+          },
+          {
+            "id": "c2",
+            "nome": "Combo Casal",
+            "preco": 69.90,
+            "foto": "/static/img/combo.jpg",
+            "descricao": "2 X-Bacon Duplo + 2 Refrigerantes Lata + 1 Porção de Batata Média."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "categoria": "Extras",
+    "subcategorias": [
+      {
+        "nome": "Adicionais",
+        "itens": [
+          {
+            "id": "e1",
+            "nome": "Bacon Extra",
+            "preco": 6.00,
+            "foto": "/static/img/bacon.jpg",
+            "descricao": "Fatias extras de bacon crocante."
+          },
+          {
+            "id": "e2",
+            "nome": "Queijo Extra",
+            "preco": 4.00,
+            "foto": "/static/img/bacon.jpg",
+            "descricao": "Fatia extra de queijo cheddar ou prato."
+          },
+          {
+            "id": "e3",
+            "nome": "Cheddar Cremoso",
+            "preco": 5.00,
+            "foto": "/static/img/bacon.jpg",
+            "descricao": "Porção generosa de cheddar derretido."
+          },
+          {
+            "id": "e4",
+            "nome": "Ovo",
+            "preco": 3.00,
+            "foto": "/static/img/bacon.jpg",
+            "descricao": "Ovo frito na chapa."
+          },
+          {
+            "id": "e5",
+            "nome": "Molho Especial",
+            "preco": 3.50,
+            "foto": "/static/img/bacon.jpg",
+            "descricao": "Potinho com nosso molho secreto."
+          },
+          {
+            "id": "e6",
+            "nome": "Cebola Caramelizada",
+            "preco": 4.50,
+            "foto": "/static/img/bacon.jpg",
+            "descricao": "Cebola roxa reduzida no aceto e açúcar mascavo."
+          }
+        ]
+      }
+    ]
+  }
+]

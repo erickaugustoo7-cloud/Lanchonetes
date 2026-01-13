@@ -1,0 +1,318 @@
+let carrinho = [];
+let cardapioData = [];
+let categoriaAtiva = null;
+let subcategoriaAtiva = null;
+
+// Mapeamento de ícones por categoria
+const iconesCategoria = {
+    "Lanches": "fa-burger",
+    "Bebidas": "fa-wine-glass",
+    "Porções": "fa-drumstick-bite",
+    "Sobremesas": "fa-ice-cream",
+    "Combos": "fa-boxes-stacked",
+    "Extras": "fa-circle-plus"
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+    carregarCardapio();
+});
+
+async function carregarCardapio() {
+    try {
+        const res = await fetch('/api/cardapio');
+        cardapioData = await res.json();
+        console.log("Cardápio carregado:", cardapioData);
+        renderizarCategorias();
+    } catch (err) {
+        console.error("Erro ao carregar cardápio", err);
+        alert("Erro ao carregar cardápio. Verifique a conexão.");
+    }
+}
+
+function renderizarCategorias() {
+    const sidebar = document.getElementById('sidebar-categorias');
+    if (!sidebar) {
+        console.error("Elemento sidebar-categorias não encontrado!");
+        return;
+    }
+
+    sidebar.innerHTML = cardapioData.map((cat, idx) => {
+        const icone = iconesCategoria[cat.categoria] || "fa-utensils";
+        return `
+        <button onclick="selecionarCategoria(${idx})" 
+            id="cat-btn-${idx}"
+            class="w-full p-2 md:p-3 rounded-xl transition flex flex-col items-center justify-center space-y-1 md:space-y-2 ${idx === 0 ? 'bg-orange-500 text-white' : 'text-gray-600 hover:bg-orange-50'}">
+            <i class="fas ${icone} text-base md:text-2xl"></i>
+            <span class="text-xs md:text-sm font-bold text-center leading-tight">${cat.categoria.substring(0, 8)}</span>
+        </button>
+    `}).join('');
+
+    // Seleciona primeira categoria automaticamente
+    if (cardapioData.length > 0) {
+        selecionarCategoria(0);
+    }
+}
+
+function selecionarCategoria(idx) {
+    categoriaAtiva = idx;
+    subcategoriaAtiva = null;
+
+    // Atualiza visual dos botões
+    document.querySelectorAll('[id^="cat-btn-"]').forEach((btn, i) => {
+        if (i === idx) {
+            btn.className = "w-full p-2 md:p-3 rounded-xl transition flex flex-col items-center justify-center space-y-1 md:space-y-2 bg-orange-500 text-white shadow-lg";
+        } else {
+            btn.className = "w-full p-2 md:p-3 rounded-xl transition flex flex-col items-center justify-center space-y-1 md:space-y-2 text-gray-600 hover:bg-orange-50";
+        }
+    });
+
+    const categoria = cardapioData[idx];
+
+    // Renderiza subcategorias se houver mais de uma
+    if (categoria.subcategorias.length > 1) {
+        renderizarSubcategorias(categoria.subcategorias);
+    } else {
+        document.getElementById('subcategorias-container').classList.add('hidden');
+        renderizarProdutos(categoria.subcategorias[0].itens);
+    }
+}
+
+function renderizarSubcategorias(subcategorias) {
+    const container = document.getElementById('subcategorias-container');
+    container.classList.remove('hidden');
+
+    container.innerHTML = subcategorias.map((sub, idx) => `
+        <button onclick="selecionarSubcategoria(${idx})" 
+            id="sub-btn-${idx}"
+            class="px-3 md:px-6 py-2 md:py-3 rounded-xl font-bold whitespace-nowrap transition text-sm md:text-base ${idx === 0 ? 'bg-orange-500 text-white' : 'bg-white text-gray-600 hover:bg-orange-50'}">
+            ${sub.nome}
+        </button>
+    `).join('');
+
+    // Seleciona primeira subcategoria
+    selecionarSubcategoria(0);
+}
+
+function selecionarSubcategoria(idx) {
+    subcategoriaAtiva = idx;
+
+    // Atualiza visual
+    document.querySelectorAll('[id^="sub-btn-"]').forEach((btn, i) => {
+        if (i === idx) {
+            btn.className = "px-3 md:px-6 py-2 md:py-3 rounded-xl font-bold whitespace-nowrap transition text-sm md:text-base bg-orange-500 text-white shadow-md";
+        } else {
+            btn.className = "px-3 md:px-6 py-2 md:py-3 rounded-xl font-bold whitespace-nowrap transition text-sm md:text-base bg-white text-gray-600 hover:bg-orange-50";
+        }
+    });
+
+    const categoria = cardapioData[categoriaAtiva];
+    const subcategoria = categoria.subcategorias[idx];
+    renderizarProdutos(subcategoria.itens);
+}
+
+function renderizarProdutos(itens) {
+    const grid = document.getElementById('produtos-grid');
+    if (!grid) {
+        console.error("Elemento produtos-grid não encontrado!");
+        return;
+    }
+
+    console.log(`Renderizando ${itens.length} produtos`);
+    if (existente) {
+        existente.quantidade++;
+    } else {
+        carrinho.push({ id, nome, preco, quantidade: 1 });
+    }
+
+    const el = document.getElementById(`qtd-${id}`);
+    if (el) el.textContent = carrinho.find(i => i.id === id).quantidade;
+
+    atualizarCarrinhoUI();
+}
+
+function remover(id) {
+    const existente = carrinho.find(i => i.id === id);
+    if (existente) {
+        existente.quantidade--;
+        if (existente.quantidade <= 0) {
+            carrinho = carrinho.filter(i => i.id !== id);
+        }
+    }
+
+    const el = document.getElementById(`qtd-${id}`);
+    if (el) {
+        const item = carrinho.find(i => i.id === id);
+        el.textContent = item ? item.quantidade : 0;
+    }
+
+    atualizarCarrinhoUI();
+    renderizarCarrinhoModal();
+}
+
+function atualizarCarrinhoUI() {
+    const total = carrinho.reduce((acc, item) => acc + (item.preco * item.quantidade), 0);
+    const count = carrinho.reduce((acc, item) => acc + item.quantidade, 0);
+
+    document.getElementById('header-total').textContent = total.toFixed(2).replace('.', ',');
+    document.getElementById('carrinho-total').textContent = `R$ ${total.toFixed(2).replace('.', ',')}`;
+
+    const badge = document.getElementById('header-count');
+    if (count > 0) {
+        badge.textContent = count;
+        badge.classList.remove('scale-0');
+        badge.classList.add('scale-100');
+    } else {
+        badge.classList.remove('scale-100');
+        badge.classList.add('scale-0');
+    }
+}
+
+function abrirCarrinho() {
+    if (carrinho.length === 0) {
+        alert("Carrinho vazio! Adicione itens primeiro.");
+        return;
+    }
+
+    renderizarCarrinhoModal();
+    const modal = document.getElementById('modal-carrinho');
+    const panel = document.getElementById('carrinho-panel');
+
+    modal.classList.remove('hidden', 'pointer-events-none');
+    setTimeout(() => {
+        modal.classList.remove('opacity-0');
+        panel.classList.remove('translate-x-full');
+    }, 10);
+}
+
+function fecharCarrinho() {
+    const modal = document.getElementById('modal-carrinho');
+    const panel = document.getElementById('carrinho-panel');
+
+    modal.classList.add('opacity-0');
+    panel.classList.add('translate-x-full');
+
+    setTimeout(() => {
+        modal.classList.add('hidden', 'pointer-events-none');
+    }, 300);
+}
+
+function renderizarCarrinhoModal() {
+    const lista = document.getElementById('carrinho-lista');
+    const count = document.getElementById('carrinho-itens-count');
+
+    const totalItens = carrinho.reduce((acc, i) => acc + i.quantidade, 0);
+    count.textContent = `${totalItens} ${totalItens === 1 ? 'item' : 'itens'}`;
+
+    if (carrinho.length === 0) {
+        lista.innerHTML = '<p class="text-center text-gray-400 py-8">Carrinho vazio</p>';
+        return;
+    }
+
+    lista.innerHTML = carrinho.map(item => `
+        <div class="bg-white rounded-xl p-3 md:p-4 shadow-sm border border-gray-100">
+            <div class="flex justify-between items-start mb-2 md:mb-3">
+                <h4 class="font-bold text-gray-800 text-sm md:text-base flex-1">${item.nome}</h4>
+                <span class="font-bold text-green-600 text-sm md:text-base">R$ ${(item.preco * item.quantidade).toFixed(2).replace('.', ',')}</span>
+            </div>
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2 md:space-x-3">
+                    <button onclick="remover('${item.id}')" class="w-7 h-7 md:w-8 md:h-8 rounded-full bg-gray-100 text-gray-600 flex items-center justify-center hover:bg-red-100 hover:text-red-600 transition">
+                        <i class="fas fa-minus text-xs md:text-sm"></i>
+                    </button>
+                    <span class="font-bold text-gray-800 min-w-[24px] md:min-w-[32px] text-center text-sm md:text-base">${item.quantidade}</span>
+                    <button onclick="adicionar('${item.id}', '${item.nome.replace(/'/g, "\\'")}', ${item.preco})" class="w-7 h-7 md:w-8 md:h-8 rounded-full bg-orange-500 text-white flex items-center justify-center hover:bg-orange-600 transition">
+                        <i class="fas fa-plus text-xs md:text-sm"></i>
+                    </button>
+                </div>
+                <span class="text-xs md:text-sm text-gray-500">R$ ${item.preco.toFixed(2).replace('.', ',')} cada</span>
+            </div>
+        </div>
+    `).join('');
+}
+
+function irParaCheckout() {
+    fecharCarrinho();
+    setTimeout(() => {
+        const modal = document.getElementById('modal-checkout');
+        const panel = document.getElementById('checkout-panel');
+
+        modal.classList.remove('hidden', 'pointer-events-none');
+        setTimeout(() => {
+            modal.classList.remove('opacity-0');
+            panel.classList.remove('scale-95');
+            panel.classList.add('scale-100');
+        }, 10);
+    }, 300);
+}
+
+function fecharCheckout() {
+    const modal = document.getElementById('modal-checkout');
+    const panel = document.getElementById('checkout-panel');
+
+    modal.classList.add('opacity-0');
+    panel.classList.remove('scale-100');
+    panel.classList.add('scale-95');
+
+    setTimeout(() => {
+        modal.classList.add('hidden', 'pointer-events-none');
+    }, 300);
+}
+
+function toggleEntrega(isEntrega) {
+    const campos = document.getElementById('campos-entrega');
+    const msg = document.getElementById('msg-retirada');
+
+    if (isEntrega) {
+        campos.classList.remove('hidden');
+        msg.classList.add('hidden');
+    } else {
+        campos.classList.add('hidden');
+        msg.classList.remove('hidden');
+    }
+}
+
+async function finalizarPedido(event) {
+    event.preventDefault();
+
+    const nome = document.getElementById('cliente-nome').value;
+    const tipoEntrega = document.querySelector('input[name="tipo_entrega"]:checked').value;
+    const metodoPagamento = document.querySelector('input[name="pagamento"]:checked').value;
+
+    const pedido = {
+        cliente: {
+            nome: nome,
+            telefone: tipoEntrega === 'ENTREGA' ? document.getElementById('cliente-telefone').value : '',
+            endereco: tipoEntrega === 'ENTREGA' ? document.getElementById('endereco-rua').value : 'Balcão'
+        },
+        itens: carrinho,
+        total: carrinho.reduce((acc, i) => acc + (i.preco * i.quantidade), 0),
+        pagamento: metodoPagamento,
+        tipo_entrega: tipoEntrega,
+        bairro: tipoEntrega === 'ENTREGA' ? document.getElementById('endereco-bairro').value : '',
+        numero: tipoEntrega === 'ENTREGA' ? document.getElementById('endereco-numero').value : '',
+        metodo_pagamento: metodoPagamento
+    };
+
+    try {
+        const res = await fetch('/api/pedido', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(pedido)
+        });
+
+        if (res.ok) {
+            const data = await res.json();
+            alert(`✅ Pedido #${data.codigo} enviado com sucesso!`);
+            carrinho = [];
+            atualizarCarrinhoUI();
+            fecharCheckout();
+            document.getElementById('form-checkout').reset();
+        } else {
+            const err = await res.json();
+            alert(`Erro: ${err.erro || 'Erro desconhecido'}`);
+        }
+    } catch (err) {
+        console.error(err);
+        alert("Erro de conexão. Tente novamente.");
+    }
+}

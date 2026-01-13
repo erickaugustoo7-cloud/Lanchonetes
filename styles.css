@@ -1,0 +1,74 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+header {
+    background-color: #d9534f; /* Vermelho lanchonete */
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+main {
+    display: flex;
+    max-width: 1200px;
+    margin: 20px auto;
+    gap: 20px;
+}
+
+#cardapio-container {
+    flex: 2;
+    padding: 20px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+#carrinho-container {
+    flex: 1;
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    height: fit-content;
+    position: sticky;
+    top: 20px;
+}
+
+/* Estilo para Itens do Cardápio */
+.item-cardapio {
+    border-bottom: 1px solid #eee;
+    padding: 15px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.item-cardapio button, #finalizar-pedido {
+    background-color: #5cb85c; /* Verde */
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.item-cardapio button:hover, #finalizar-pedido:hover:not(:disabled) {
+    background-color: #4cae4c;
+}
+
+#finalizar-pedido:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+/* Estilo para o Carrinho */
+.item-carrinho {
+    padding: 10px 0;
+    border-bottom: 1px dashed #ddd;
+}
